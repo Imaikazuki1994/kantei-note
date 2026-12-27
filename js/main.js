@@ -1,5 +1,5 @@
 import * as db from './db.js';
-import { QUESTIONS, qById, SUBJECTS, FORMATS, SOURCES, SLOTS, CONTENT_VERSION } from './content.js';
+import { QUESTIONS, qById, SUBJECTS, FORMATS, SOURCES, SLOTS, CONTENT_VERSION, UNITS } from './content.js';
 import { parseLegacy, looksLegacy, convertLegacy } from './logic/migrate.js';
 import { nextCard, dueCards, stats, ymd } from './logic/srs.js';
 import { diffChars, missingPhrases, cloze, checkNumber, findFlags, canSubmit, hasWork } from './logic/check.js';
@@ -141,6 +141,8 @@ $('#nav').onclick = e => { const b = e.target.closest('[data-nav]'); if (b) go('
 addEventListener('hashchange', render);
 
 function home() {
+  const firstOpen = UNITS.findIndex(u => QUESTIONS.some(q => q.unit === u && !statusOf(q).done));
+  const openUnit = firstOpen < 0 ? 0 : firstOpen;
   const now = new Date();
   const st = stats(S.attempts, S.reviews, S.cards, QUESTIONS, now);
   const resume = S.attempts.filter(a => a.status !== 'reviewed' && hasWork(a) && qById(a.qid)).sort((x, y) => (stamp(x) < stamp(y) ? 1 : -1))[0];
@@ -162,8 +164,7 @@ function home() {
     </div><small>得点や合格可能性は表示しません。自己確認の記録です。</small></div>
   ${stale ? `<div class="note">答案はこの端末のブラウザにだけ保存されています。iPhone・iPad は、しばらく開かないサイトのデータを消すことがあります。<b>週に一度は書き出し</b>を。 <button data-nav2="data">記録を書き出す</button></div>` : ''}
   ${m && !S.kv.migrationSeen ? `<div class="note">旧版の答案を引き継ぎました（${m.added}件、描線 ${m.report.strokes} 本）。<button data-act="seen">確認した</button></div>` : ''}
-  <h2 style="margin-top:22px">単元「見込地」</h2>
-  ${QUESTIONS.filter(q => q.unit === 'theory-mikomichi').map(row).join('')}
+  ${UNITS.map((u, i) => { const qs = QUESTIONS.filter(q => q.unit === u); return `<details class="unit"${i === openUnit ? ' open' : ''}><summary><b>単元「${esc(qs[0].unitTitle)}」</b><small>${qs.length}題・提出済み ${qs.filter(q => statusOf(q).done).length}</small></summary>${qs.map(row).join('')}</details>`; }).join('')}
   <p style="margin-top:14px"><button class="plain" data-nav2="list">すべての問題を見る ›</button></p>`;
 }
 
