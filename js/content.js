@@ -1,6 +1,10 @@
 // 教材。問題は固定IDで管理する（並べ替え・挿入をしても答案との対応は変わらない）。
 // 設問を直したら、その問題の version を上げる。
-export const CONTENT_VERSION = '2026-12-27.3';
+import * as G1 from './content/kijun1.js';
+import * as G2 from './content/kijun2.js';
+const GEN = [G1, G2];
+
+export const CONTENT_VERSION = '2026-12-27.4';
 
 export const SUBJECTS = ['鑑定理論（論文）', '鑑定理論（演習）', '民法', '経済学', '会計学'];
 
@@ -633,9 +637,9 @@ const legacy = [
     '取引時から価格時点までに価格水準が6％上昇したため、取引時の指数100を分母に置く。30×106÷100＝31.8万円／㎡となる。'),
 ];
 
-export const QUESTIONS = [...mikomichi, ...hendoYosoku, ...saiyuko, ...chiikiBunseki, ...kakakuShurui, ...legacy];
+export const QUESTIONS = [...mikomichi, ...hendoYosoku, ...saiyuko, ...chiikiBunseki, ...kakakuShurui, ...GEN.flatMap(g => g.questions), ...legacy];
 // ホームと問題集に出す順。鑑定理論は基準の章立てではなく、過去問の出方に沿って並べる。
-export const UNITS = ['theory-mikomichi', 'theory-hendo-yosoku', 'theory-saiyuko', 'theory-chiiki-bunseki', 'theory-kakaku-shurui'];
+export const UNITS = ['theory-mikomichi', 'theory-hendo-yosoku', 'theory-saiyuko', 'theory-chiiki-bunseki', 'theory-kakaku-shurui', ...GEN.flatMap(g => g.units)];
 export const qById = id => QUESTIONS.find(q => q.id === id);
 
 // 時間別の入口。空き時間に合う形式を選ぶ。
