@@ -6,11 +6,14 @@ import * as G3 from './content/kijun3.js';
 import * as G4 from './content/minpo1.js';
 import * as G5 from './content/keizai1.js';
 import * as G6 from './content/kaikei1.js';
-const GEN = [G1, G2, G3, G4, G5, G6];
+import * as G7 from './content/ryui1.js';
+import * as G8 from './content/shoken1.js';
+import * as G9 from './content/gyosei1.js';
+const GEN = [G1, G2, G3, G8, G7, G4, G5, G6, G9];
 
-export const CONTENT_VERSION = '2026-12-27.5';
+export const CONTENT_VERSION = '2026-12-28.1';
 
-export const SUBJECTS = ['鑑定理論（論文）', '鑑定理論（演習）', '民法', '経済学', '会計学'];
+export const SUBJECTS = ['鑑定理論（論文）', '鑑定理論（演習）', '民法', '経済学', '会計学', '行政法規（短答）'];
 
 export const FORMATS = {
   verbatim: '原文の再現', recall: '想起', outline: '骨子', paragraph: '部分答案', apply: '応用', calc: '計算',
@@ -35,6 +38,46 @@ export const SOURCES = {
   shakka: {
     title: '借地借家法', publisher: 'e-Gov法令検索（デジタル庁）', version: '平成3年法律第90号（取得日時点の現行条文）',
     url: 'https://laws.e-gov.go.jp/law/403AC0000000090', checkedAt: '2026-12-27', status: 'checked', note: '',
+  },
+  toshikei: {
+    title: '都市計画法', publisher: 'e-Gov法令検索（デジタル庁）', version: '昭和43年法律第100号（取得日時点の現行条文）',
+    url: 'https://laws.e-gov.go.jp/law/343AC0000000100', checkedAt: '2026-12-28', status: 'checked',
+    note: '法律の条文だけを取得している。政令・省令で決まる数値（開発許可の面積など）は扱っていない。○×問題は独自作成。',
+  },
+  kenchiku: {
+    title: '建築基準法', publisher: 'e-Gov法令検索（デジタル庁）', version: '昭和25年法律第201号（取得日時点の現行条文）',
+    url: 'https://laws.e-gov.go.jp/law/325AC0000000201', checkedAt: '2026-12-28', status: 'checked',
+    note: '',
+  },
+  kokudo: {
+    title: '国土利用計画法', publisher: 'e-Gov法令検索（デジタル庁）', version: '昭和49年法律第92号（取得日時点の現行条文）',
+    url: 'https://laws.e-gov.go.jp/law/349AC1000000092', checkedAt: '2026-12-28', status: 'checked',
+    note: '',
+  },
+  kukaku: {
+    title: '土地区画整理法', publisher: 'e-Gov法令検索（デジタル庁）', version: '昭和29年法律第119号（取得日時点の現行条文）',
+    url: 'https://laws.e-gov.go.jp/law/329AC0000000119', checkedAt: '2026-12-28', status: 'checked',
+    note: '',
+  },
+  nochi: {
+    title: '農地法', publisher: 'e-Gov法令検索（デジタル庁）', version: '昭和27年法律第229号（取得日時点の現行条文）',
+    url: 'https://laws.e-gov.go.jp/law/327AC0000000229', checkedAt: '2026-12-28', status: 'checked',
+    note: '',
+  },
+  kanteiho: {
+    title: '不動産の鑑定評価に関する法律', publisher: 'e-Gov法令検索（デジタル庁）', version: '昭和38年法律第152号（取得日時点の現行条文）',
+    url: 'https://laws.e-gov.go.jp/law/338AC0000000152', checkedAt: '2026-12-28', status: 'checked',
+    note: '',
+  },
+  chikakoji: {
+    title: '地価公示法', publisher: 'e-Gov法令検索（デジタル庁）', version: '昭和44年法律第49号（取得日時点の現行条文）',
+    url: 'https://laws.e-gov.go.jp/law/344AC0000000049', checkedAt: '2026-12-28', status: 'checked',
+    note: '',
+  },
+  tochikihon: {
+    title: '土地基本法', publisher: 'e-Gov法令検索（デジタル庁）', version: '平成元年法律第84号（取得日時点の現行条文）',
+    url: 'https://laws.e-gov.go.jp/law/401AC0000000084', checkedAt: '2026-12-28', status: 'checked',
+    note: '',
   },
   r7shushi: {
     title: '令和7年不動産鑑定士試験 論文式試験 出題の趣旨', publisher: '国土交通省', version: '令和7年',
