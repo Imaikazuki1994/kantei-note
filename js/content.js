@@ -9,9 +9,11 @@ import * as G6 from './content/kaikei1.js';
 import * as G7 from './content/ryui1.js';
 import * as G8 from './content/shoken1.js';
 import * as G9 from './content/gyosei1.js';
-const GEN = [G1, G2, G3, G8, G7, G4, G5, G6, G9];
+import * as G10 from './content/kaikei2.js';
+import * as G11 from './content/gyosei2.js';
+const GEN = [G1, G2, G3, G8, G7, G4, G5, G6, G10, G9, G11];
 
-export const CONTENT_VERSION = '2026-12-28.1';
+export const CONTENT_VERSION = '2026-12-28.2';
 
 export const SUBJECTS = ['鑑定理論（論文）', '鑑定理論（演習）', '民法', '経済学', '会計学', '行政法規（短答）'];
 
@@ -77,6 +79,136 @@ export const SOURCES = {
   tochikihon: {
     title: '土地基本法', publisher: 'e-Gov法令検索（デジタル庁）', version: '平成元年法律第84号（取得日時点の現行条文）',
     url: 'https://laws.e-gov.go.jp/law/401AC0000000084', checkedAt: '2026-12-28', status: 'checked',
+    note: '',
+  },
+  kaishaho: {
+    title: '会社法', publisher: 'e-Gov法令検索（デジタル庁）', version: '平成17年法律第86号（取得日時点の現行条文）',
+    url: 'https://laws.e-gov.go.jp/law/417AC0000000086', checkedAt: '2026-12-28', status: 'checked',
+    note: '',
+  },
+  keisankisoku: {
+    title: '会社計算規則', publisher: 'e-Gov法令検索（デジタル庁）', version: '平成18年法務省令第13号（取得日時点の現行条文）',
+    url: 'https://laws.e-gov.go.jp/law/418M60000010013', checkedAt: '2026-12-28', status: 'checked',
+    note: '',
+  },
+  genson: {
+    title: '固定資産の減損に係る会計基準', publisher: '金融庁（企業会計審議会）', version: '平成14年8月9日',
+    url: 'https://www.fsa.go.jp/news/newsj/14/singi/f-20020809-1/f-20020809c.pdf', checkedAt: '2026-12-28', status: 'checked',
+    note: '公表当時の本文。その後の改正で変わった箇所は出題していない。',
+  },
+  kenkyu: {
+    title: '研究開発費等に係る会計基準', publisher: '金融庁（企業会計審議会）', version: '平成10年3月13日',
+    url: 'https://www.fsa.go.jp/p_mof/singikai/kaikei/tosin/1a909e2.htm', checkedAt: '2026-12-28', status: 'checked',
+    note: '公表当時の本文。その後の改正で変わった箇所は出題していない。',
+  },
+  zeikoka: {
+    title: '税効果会計に係る会計基準', publisher: '金融庁（企業会計審議会）', version: '平成10年10月30日',
+    url: 'https://www.fsa.go.jp/p_mof/singikai/kaikei/tosin/1a918b.htm', checkedAt: '2026-12-28', status: 'checked',
+    note: '公表当時の本文。その後の改正で変わった箇所は出題していない。表示区分は平成30年の改正（企業会計基準第28号）で変わっている。',
+  },
+  gaika: {
+    title: '外貨建取引等会計処理基準', publisher: '金融庁（企業会計審議会）', version: '平成11年10月22日改訂',
+    url: 'https://www.fsa.go.jp/p_mof/singikai/kaikei/tosin/1a924c.htm', checkedAt: '2026-12-28', status: 'checked',
+    note: '公表当時の本文。その後の改正で変わった箇所は出題していない。',
+  },
+  cf: {
+    title: '連結キャッシュ・フロー計算書等の作成基準', publisher: '金融庁（企業会計審議会）', version: '平成10年3月13日',
+    url: 'https://www.fsa.go.jp/p_mof/singikai/kaikei/tosin/1a909b2.htm', checkedAt: '2026-12-28', status: 'checked',
+    note: '公表当時の本文。その後の改正で変わった箇所は出題していない。',
+  },
+  'asbj-tana': {
+    title: '棚卸資産の評価に関する会計基準（企業会計基準第9号）', publisher: '企業会計基準委員会（ASBJ）', version: '取得日時点の最終改正',
+    url: 'https://www.asb-j.jp/jp/wp-content/uploads/sites/4/20200331_03.pdf', checkedAt: '2026-12-28', status: 'checked',
+    note: '本文は転載していない。設問の照合と出典の表示にだけ使っている。',
+  },
+  'asbj-aro': {
+    title: '資産除去債務に関する会計基準（企業会計基準第18号）', publisher: '企業会計基準委員会（ASBJ）', version: '取得日時点の最終改正',
+    url: 'https://www.asb-j.jp/jp/wp-content/uploads/sites/4/aro.pdf', checkedAt: '2026-12-28', status: 'checked',
+    note: '本文は転載していない。設問の照合と出典の表示にだけ使っている。',
+  },
+  'asbj-junshisan': {
+    title: '貸借対照表の純資産の部の表示に関する会計基準（企業会計基準第5号）', publisher: '企業会計基準委員会（ASBJ）', version: '取得日時点の最終改正',
+    url: 'https://www.asb-j.jp/jp/wp-content/uploads/sites/4/zeikouka20221028_08.pdf', checkedAt: '2026-12-28', status: 'checked',
+    note: '本文は転載していない。設問の照合と出典の表示にだけ使っている。',
+  },
+  'asbj-shueki': {
+    title: '収益認識に関する会計基準（企業会計基準第29号）', publisher: '企業会計基準委員会（ASBJ）', version: '取得日時点の最終改正',
+    url: 'https://www.asb-j.jp/jp/wp-content/uploads/sites/4/denshikirokuiten20220826_03.pdf', checkedAt: '2026-12-28', status: 'checked',
+    note: '本文は転載していない。設問の照合と出典の表示にだけ使っている。',
+  },
+  'asbj-kinyu': {
+    title: '金融商品に関する会計基準（企業会計基準第10号）', publisher: '企業会計基準委員会（ASBJ）', version: '取得日時点の最終改正',
+    url: 'https://www.asb-j.jp/jp/wp-content/uploads/sites/4/zeikouka20221028_10.pdf', checkedAt: '2026-12-28', status: 'checked',
+    note: '本文は転載していない。設問の照合と出典の表示にだけ使っている。',
+  },
+  'asbj-gainen': {
+    title: '討議資料「財務会計の概念フレームワーク」', publisher: '企業会計基準委員会（ASBJ）', version: '平成18年12月',
+    url: 'https://www.asb-j.jp/jp/wp-content/uploads/sites/4/begriff_20061228.pdf', checkedAt: '2026-12-28', status: 'checked',
+    note: '本文は転載していない。設問の照合と出典の表示にだけ使っている。',
+  },
+  kubun: {
+    title: '建物の区分所有等に関する法律', publisher: 'e-Gov法令検索（デジタル庁）', version: '昭和37年法律第69号（取得日時点の現行条文）',
+    url: 'https://laws.e-gov.go.jp/law/337AC0000000069', checkedAt: '2026-12-28', status: 'checked',
+    note: '',
+  },
+  shuyo: {
+    title: '土地収用法', publisher: 'e-Gov法令検索（デジタル庁）', version: '昭和26年法律第219号（取得日時点の現行条文）',
+    url: 'https://laws.e-gov.go.jp/law/326AC0100000219', checkedAt: '2026-12-28', status: 'checked',
+    note: '',
+  },
+  saikaihatsu: {
+    title: '都市再開発法', publisher: 'e-Gov法令検索（デジタル庁）', version: '昭和44年法律第38号（取得日時点の現行条文）',
+    url: 'https://laws.e-gov.go.jp/law/344AC0000000038', checkedAt: '2026-12-28', status: 'checked',
+    note: '',
+  },
+  morido: {
+    title: '宅地造成及び特定盛土等規制法', publisher: 'e-Gov法令検索（デジタル庁）', version: '昭和36年法律第191号（取得日時点の現行条文）',
+    url: 'https://laws.e-gov.go.jp/law/336AC0000000191', checkedAt: '2026-12-28', status: 'checked',
+    note: '',
+  },
+  dojo: {
+    title: '土壌汚染対策法', publisher: 'e-Gov法令検索（デジタル庁）', version: '平成14年法律第53号（取得日時点の現行条文）',
+    url: 'https://laws.e-gov.go.jp/law/414AC0000000053', checkedAt: '2026-12-28', status: 'checked',
+    note: '',
+  },
+  toki: {
+    title: '不動産登記法', publisher: 'e-Gov法令検索（デジタル庁）', version: '平成16年法律第123号（取得日時点の現行条文）',
+    url: 'https://laws.e-gov.go.jp/law/416AC0000000123', checkedAt: '2026-12-28', status: 'checked',
+    note: '',
+  },
+  takken: {
+    title: '宅地建物取引業法', publisher: 'e-Gov法令検索（デジタル庁）', version: '昭和27年法律第176号（取得日時点の現行条文）',
+    url: 'https://laws.e-gov.go.jp/law/327AC1000000176', checkedAt: '2026-12-28', status: 'checked',
+    note: '',
+  },
+  keikan: {
+    title: '景観法', publisher: 'e-Gov法令検索（デジタル庁）', version: '平成16年法律第110号（取得日時点の現行条文）',
+    url: 'https://laws.e-gov.go.jp/law/416AC0000000110', checkedAt: '2026-12-28', status: 'checked',
+    note: '',
+  },
+  seisan: {
+    title: '生産緑地法', publisher: 'e-Gov法令検索（デジタル庁）', version: '昭和49年法律第68号（取得日時点の現行条文）',
+    url: 'https://laws.e-gov.go.jp/law/349AC0000000068', checkedAt: '2026-12-28', status: 'checked',
+    note: '',
+  },
+  koukaku: {
+    title: '公有地の拡大の推進に関する法律', publisher: 'e-Gov法令検索（デジタル庁）', version: '昭和47年法律第66号（取得日時点の現行条文）',
+    url: 'https://laws.e-gov.go.jp/law/347AC0000000066', checkedAt: '2026-12-28', status: 'checked',
+    note: '',
+  },
+  futoku: {
+    title: '不動産特定共同事業法', publisher: 'e-Gov法令検索（デジタル庁）', version: '平成6年法律第77号（取得日時点の現行条文）',
+    url: 'https://laws.e-gov.go.jp/law/406AC0000000077', checkedAt: '2026-12-28', status: 'checked',
+    note: '',
+  },
+  toshin: {
+    title: '投資信託及び投資法人に関する法律', publisher: 'e-Gov法令検索（デジタル庁）', version: '昭和26年法律第198号（取得日時点の現行条文）',
+    url: 'https://laws.e-gov.go.jp/law/326AC0100000198', checkedAt: '2026-12-28', status: 'checked',
+    note: '',
+  },
+  ryudoka: {
+    title: '資産の流動化に関する法律', publisher: 'e-Gov法令検索（デジタル庁）', version: '平成10年法律第105号（取得日時点の現行条文）',
+    url: 'https://laws.e-gov.go.jp/law/410AC0000000105', checkedAt: '2026-12-28', status: 'checked',
     note: '',
   },
   r7shushi: {
