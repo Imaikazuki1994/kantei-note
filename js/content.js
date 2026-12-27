@@ -2,7 +2,8 @@
 // 設問を直したら、その問題の version を上げる。
 import * as G1 from './content/kijun1.js';
 import * as G2 from './content/kijun2.js';
-const GEN = [G1, G2];
+import * as G3 from './content/kijun3.js';
+const GEN = [G1, G2, G3];
 
 export const CONTENT_VERSION = '2026-12-27.4';
 
