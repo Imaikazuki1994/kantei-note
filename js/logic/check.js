@@ -76,6 +76,8 @@ export function checkNumber(text, spec) {
     if (nums.some(x => !x.money && !x.percent && !x.scaled && close(x.value, spec.value))) return { status: 'unit-missing' };
     return { status: 'not-found' };
   }
+  // unit '%'：「2％」でも「r＝2」でも合うものとする
+  if (spec.unit === '%') return { status: nums.some(x => x.percent ? close(x.value, spec.value / 100) : (!x.money && close(x.value, spec.value))) ? 'match' : 'not-found' };
   if (nums.some(x => !x.money && !x.percent && close(x.value, want))) return { status: 'match' };
   return { status: 'not-found' };
 }

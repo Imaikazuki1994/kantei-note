@@ -164,7 +164,8 @@ function home() {
     </div><small>得点や合格可能性は表示しません。自己確認の記録です。</small></div>
   ${stale ? `<div class="note">答案はこの端末のブラウザにだけ保存されています。iPhone・iPad は、しばらく開かないサイトのデータを消すことがあります。<b>週に一度は書き出し</b>を。 <button data-nav2="data">記録を書き出す</button></div>` : ''}
   ${m && !S.kv.migrationSeen ? `<div class="note">旧版の答案を引き継ぎました（${m.added}件、描線 ${m.report.strokes} 本）。<button data-act="seen">確認した</button></div>` : ''}
-  ${UNITS.map((u, i) => { const qs = QUESTIONS.filter(q => q.unit === u); return `<details class="unit"${i === openUnit ? ' open' : ''}><summary><b>単元「${esc(qs[0].unitTitle)}」</b><small>${qs.length}題・提出済み ${qs.filter(q => statusOf(q).done).length}</small></summary>${qs.map(row).join('')}</details>`; }).join('')}
+  ${SUBJECTS.map((sj, si) => { const us = UNITS.map((u, i) => ({ u, i, qs: QUESTIONS.filter(q => q.unit === u) })).filter(x => x.qs[0].subject === si); if (!us.length) return ''; const all = us.flatMap(x => x.qs);
+    return `<details class="subj"${us.some(x => x.i === openUnit) ? ' open' : ''}><summary><b>${esc(sj)}</b><small>${us.length}単元・${all.length}題・提出済み ${all.filter(q => statusOf(q).done).length}</small></summary>${us.map(({ i, qs }) => `<details class="unit"${i === openUnit ? ' open' : ''}><summary><b>${esc(qs[0].unitTitle)}</b><small>${qs.length}題・提出済み ${qs.filter(q => statusOf(q).done).length}</small></summary>${qs.map(row).join('')}</details>`).join('')}</details>`; }).join('')}
   <p style="margin-top:14px"><button class="plain" data-nav2="list">すべての問題を見る ›</button></p>`;
 }
 
@@ -208,7 +209,7 @@ function study(q, given) {
   main.innerHTML = `
   <div class="bar"><button class="plain" data-act="back">‹ 戻る</button><button data-act="star">${starred ? '★ あとで解く（登録済み）' : '☆ あとで解く'}</button></div>
   <div class="card">
-    <small>${esc(SUBJECTS[q.subject])}・${esc(FORMATS[q.format])}・目安 ${q.minutes}分　<span class="chip">${esc(q.id)} v${q.version}</span> ${q.review === 'unchecked' ? '<span class="chip warn">出典未照合</span>' : q.review === 'checked' ? '<span class="chip good">基準の文言と照合済み</span>' : '<span class="chip">独自作成</span>'}</small>
+    <small>${esc(SUBJECTS[q.subject])}・${esc(FORMATS[q.format])}・目安 ${q.minutes}分　<span class="chip">${esc(q.id)} v${q.version}</span> ${q.review === 'unchecked' ? '<span class="chip warn">出典未照合</span>' : q.review === 'checked' ? '<span class="chip good">原文と照合済み</span>' : '<span class="chip">独自作成</span>'}</small>
     <h2>${esc(q.title)}</h2>
     <p class="q">${esc(q.prompt)}</p>
     ${q.goal ? `<div class="goal">説明できればよいこと：${esc(q.goal)}</div>` : ''}
@@ -216,7 +217,7 @@ function study(q, given) {
     ${draft ? `
     <details data-hint="hint"><summary>考え方のヒント</summary><p>${esc(q.hint)}</p></details>
     ${q.verbatim ? `<details data-hint="cloze"><summary>穴埋めで思い出す</summary><p>${esc(cloze(q.verbatim.text, q.verbatim.cloze))}</p></details>` : ''}
-    ${(q.excerpts && q.excerpts.length) || q.text ? `<details data-hint="material"><summary>教材を見る（基準の該当箇所）</summary>${q.text ? `<p>${esc(q.text)}</p>` : ''}${(q.excerpts || []).map(e => `<blockquote><small>${esc(SOURCES[e.sourceId].title)}　${esc(e.where)}</small><br>${esc(e.text)}</blockquote>`).join('')}</details>` : ''}
+    ${(q.excerpts && q.excerpts.length) || q.text ? `<details data-hint="material"><summary>教材を見る（原文の該当箇所）</summary>${q.text ? `<p>${esc(q.text)}</p>` : ''}${(q.excerpts || []).map(e => `<blockquote><small>${esc(SOURCES[e.sourceId].title)}　${esc(e.where)}</small><br>${esc(e.text)}</blockquote>`).join('')}</details>` : ''}
     <small>ヒント・穴埋め・教材を開くと記録され、その回は「資料なしの再現」に数えません。</small>` : ''}
     ${hist.length ? `<details><summary>これまでの答案（${hist.length}）</summary>${hist.map(x => `<button class="row" data-act="openA" data-a="${x.id}"><span><small>${x.updatedAt ? new Date(x.updatedAt).toLocaleString('ja-JP') : '日時不明（旧版から移行）'}・${x.status === 'reviewed' ? '確認済み' : x.status === 'submitted' ? '提出済み' : '下書き'}${x.id === a.rootId && x.id !== a.id ? '・初稿' : ''}</small><b>${esc((x.text || x.outline || '（手書き）').slice(0, 40))}</b></span><span class="end">›</span></button>`).join('')}</details>` : ''}
   </div>
@@ -420,7 +421,7 @@ async function dataPage(note = '') {
     <small>未設定でも使えます。科目免除や既習範囲は推定しません。</small></div>
   <div class="card"><h2>教材の出典</h2><p class="muted">教材版 ${CONTENT_VERSION}</p>
     <table>${Object.entries(SOURCES).map(([id, s]) => `<tr><td><a href="${s.url}" target="_blank" rel="noopener">${esc(s.title)}</a><br><small>${esc(s.publisher)}・${esc(s.version)}・確認日 ${s.checkedAt}${s.note ? '<br>' + esc(s.note) : ''}</small></td><td><span class="chip ${s.status === 'checked' ? 'good' : 'warn'}">${s.status === 'checked' ? '照合済み' : '未照合'}</span></td></tr>`).join('')}</table>
-    <small>出典：国土交通省ウェブサイト。設問・答案例・評価観点は独自に作成したもので、公式の解答・採点基準ではありません。「出典未照合」の問題：${QUESTIONS.filter(x => x.review === 'unchecked').length} 題。</small></div>`;
+    <small>出典：国土交通省ウェブサイト、e-Gov法令検索。設問・答案例・評価観点は独自に作成したもので、公式の解答・採点基準ではありません。「出典未照合」の問題：${QUESTIONS.filter(x => x.review === 'unchecked').length} 題。</small></div>`;
   $('#examYear').onchange = e => commit([kvOp('settings', { ...(S.kv.settings || {}), examYear: e.target.value ? Number(e.target.value) : null })]);
   $('#file').onchange = async e => { const f = e.target.files[0]; if (f) importText(await f.text(), f.name); };
 }

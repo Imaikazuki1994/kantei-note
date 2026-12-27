@@ -75,6 +75,11 @@ a{color:#32627b}
   .slots button{font-size:14px}
 }
 
+details.subj{background:none;padding:0;margin:22px 0 0;border-top:2px solid #cfd8dc}
+details.subj>summary{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 2px;font-size:19px;cursor:pointer}
+details.subj>summary small{color:#5d6b73;font-size:13px;white-space:nowrap}
+details.subj details.unit{margin:4px 0 0 10px}
+details.subj details.unit>summary{font-size:16px}
 details.unit{background:none;padding:0;margin:18px 0 0}
 details.unit>summary{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 2px;font-size:17px;cursor:pointer}
 details.unit>summary small{color:#5d6b73;font-size:13px;white-space:nowrap}

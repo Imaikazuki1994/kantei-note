@@ -4,14 +4,16 @@ import * as G1 from './content/kijun1.js';
 import * as G2 from './content/kijun2.js';
 import * as G3 from './content/kijun3.js';
 import * as G4 from './content/minpo1.js';
-const GEN = [G1, G2, G3, G4];
+import * as G5 from './content/keizai1.js';
+import * as G6 from './content/kaikei1.js';
+const GEN = [G1, G2, G3, G4, G5, G6];
 
-export const CONTENT_VERSION = '2026-12-27.4';
+export const CONTENT_VERSION = '2026-12-27.5';
 
 export const SUBJECTS = ['鑑定理論（論文）', '鑑定理論（演習）', '民法', '経済学', '会計学'];
 
 export const FORMATS = {
-  verbatim: '基準の再現', recall: '想起', outline: '骨子', paragraph: '部分答案', apply: '応用', calc: '計算',
+  verbatim: '原文の再現', recall: '想起', outline: '骨子', paragraph: '部分答案', apply: '応用', calc: '計算',
 };
 
 // status: checked = 一次資料の文言と照合済み ／ unchecked = 未照合
@@ -656,7 +658,7 @@ export const qById = id => QUESTIONS.find(q => q.id === id);
 // 時間別の入口。空き時間に合う形式を選ぶ。
 export const SLOTS = [
   { minutes: 1, label: '1分', formats: ['recall'], desc: '結論候補を一行' },
-  { minutes: 3, label: '3分', formats: ['outline', 'verbatim', 'recall'], desc: '骨子・基準の再現' },
+  { minutes: 3, label: '3分', formats: ['outline', 'verbatim', 'recall'], desc: '骨子・原文の再現' },
   { minutes: 5, label: '5分', formats: ['paragraph', 'apply', 'calc'], desc: '一段落を自力で' },
   { minutes: 15, label: '15分', formats: ['paragraph', 'apply'], desc: '単元を通して' },
 ];
