@@ -3,7 +3,8 @@
 import * as G1 from './content/kijun1.js';
 import * as G2 from './content/kijun2.js';
 import * as G3 from './content/kijun3.js';
-const GEN = [G1, G2, G3];
+import * as G4 from './content/minpo1.js';
+const GEN = [G1, G2, G3, G4];
 
 export const CONTENT_VERSION = '2026-12-27.4';
 
@@ -23,6 +24,15 @@ export const SOURCES = {
   ryui: {
     title: '不動産鑑定評価基準運用上の留意事項', publisher: '国土交通省', version: '平成26年5月1日一部改正',
     url: 'https://www.mlit.go.jp/common/001204077.pdf', checkedAt: '2026-12-27', status: 'checked', note: '',
+  },
+  minpo: {
+    title: '民法', publisher: 'e-Gov法令検索（デジタル庁）', version: '明治29年法律第89号（取得日時点の現行条文）',
+    url: 'https://laws.e-gov.go.jp/law/129AC0000000089', checkedAt: '2026-12-27', status: 'checked',
+    note: '条文は e-Gov 法令API から取得した本文をそのまま切り出している。試験で適用される法令の基準日は受験案内で要確認。事例問題の答案例は条文に沿った独自作成で、判例の文言は引用していない。',
+  },
+  shakka: {
+    title: '借地借家法', publisher: 'e-Gov法令検索（デジタル庁）', version: '平成3年法律第90号（取得日時点の現行条文）',
+    url: 'https://laws.e-gov.go.jp/law/403AC0000000090', checkedAt: '2026-12-27', status: 'checked', note: '',
   },
   r7shushi: {
     title: '令和7年不動産鑑定士試験 論文式試験 出題の趣旨', publisher: '国土交通省', version: '令和7年',
