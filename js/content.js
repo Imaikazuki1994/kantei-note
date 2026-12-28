@@ -13,7 +13,7 @@ import * as G10 from './content/kaikei2.js';
 import * as G11 from './content/gyosei2.js';
 const GEN = [G1, G2, G3, G8, G7, G4, G5, G6, G10, G9, G11];
 
-export const CONTENT_VERSION = '2026-12-28.2';
+export const CONTENT_VERSION = '2026-12-29.1';
 
 export const SUBJECTS = ['鑑定理論（論文）', '鑑定理論（演習）', '民法', '経済学', '会計学', '行政法規（短答）'];
 
@@ -210,6 +210,26 @@ export const SOURCES = {
     title: '資産の流動化に関する法律', publisher: 'e-Gov法令検索（デジタル庁）', version: '平成10年法律第105号（取得日時点の現行条文）',
     url: 'https://laws.e-gov.go.jp/law/410AC0000000105', checkedAt: '2026-12-28', status: 'checked',
     note: '',
+  },
+  'asbj-gensoku': {
+    title: '企業会計原則・同注解', publisher: '企業会計基準委員会（ASBJ）', version: '昭和57年4月20日最終改正（ASBJ 会計基準検索システム掲載）',
+    url: 'https://www.asb-j.jp/jp/accounting_standards_system/details.html?topics_id=81', checkedAt: '2026-12-29', status: 'checked',
+    note: '本文は転載していない。設問の照合と出典の表示にだけ使っている。',
+  },
+  'asbj-chintai': {
+    title: '賃貸等不動産の時価等の開示に関する会計基準（企業会計基準第20号）', publisher: '企業会計基準委員会（ASBJ）', version: '取得日時点の最終改正',
+    url: 'https://www.asb-j.jp/jp/wp-content/uploads/sites/4/20190704_13.pdf', checkedAt: '2026-12-29', status: 'checked',
+    note: '本文は転載していない。設問の照合と出典の表示にだけ使っている。',
+  },
+  'asbj-chintai-shishin': {
+    title: '賃貸等不動産の時価等の開示に関する会計基準の適用指針（企業会計基準適用指針第23号）', publisher: '企業会計基準委員会（ASBJ）', version: '取得日時点の最終改正',
+    url: 'https://www.asb-j.jp/jp/wp-content/uploads/sites/4/fudosan-kaiji_2.pdf', checkedAt: '2026-12-29', status: 'checked',
+    note: '本文は転載していない。設問の照合と出典の表示にだけ使っている。',
+  },
+  'asbj-jikokabu': {
+    title: '自己株式及び準備金の額の減少等に関する会計基準（企業会計基準第1号）', publisher: '企業会計基準委員会（ASBJ）', version: '取得日時点の最終改正',
+    url: 'https://www.asb-j.jp/jp/wp-content/uploads/sites/4/kansoka_2015_1-1.pdf', checkedAt: '2026-12-29', status: 'checked',
+    note: '本文は転載していない。設問の照合と出典の表示にだけ使っている。',
   },
   r7shushi: {
     title: '令和7年不動産鑑定士試験 論文式試験 出題の趣旨', publisher: '国土交通省', version: '令和7年',
