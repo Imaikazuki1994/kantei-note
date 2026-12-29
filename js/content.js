@@ -13,9 +13,10 @@ import * as G10 from './content/kaikei2.js';
 import * as G11 from './content/gyosei2.js';
 import * as G12 from './content/gyosei3.js';
 import * as G13 from './content/kaikei3.js';
-const GEN = [G1, G2, G3, G8, G7, G4, G5, G6, G10, G13, G9, G11, G12];
+import * as G14 from './content/kakomon1.js';
+const GEN = [G1, G2, G3, G8, G7, G14, G4, G5, G6, G10, G13, G9, G11, G12];
 
-export const CONTENT_VERSION = '2026-12-29.2';
+export const CONTENT_VERSION = '2026-12-29.3';
 
 export const SUBJECTS = ['鑑定理論（論文）', '鑑定理論（演習）', '民法', '経済学', '会計学', '行政法規（短答）'];
 
