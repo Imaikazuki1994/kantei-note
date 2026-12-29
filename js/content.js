@@ -11,9 +11,11 @@ import * as G8 from './content/shoken1.js';
 import * as G9 from './content/gyosei1.js';
 import * as G10 from './content/kaikei2.js';
 import * as G11 from './content/gyosei2.js';
-const GEN = [G1, G2, G3, G8, G7, G4, G5, G6, G10, G9, G11];
+import * as G12 from './content/gyosei3.js';
+import * as G13 from './content/kaikei3.js';
+const GEN = [G1, G2, G3, G8, G7, G4, G5, G6, G10, G13, G9, G11, G12];
 
-export const CONTENT_VERSION = '2026-12-29.1';
+export const CONTENT_VERSION = '2026-12-29.2';
 
 export const SUBJECTS = ['鑑定理論（論文）', '鑑定理論（演習）', '民法', '経済学', '会計学', '行政法規（短答）'];
 
@@ -230,6 +232,46 @@ export const SOURCES = {
     title: '自己株式及び準備金の額の減少等に関する会計基準（企業会計基準第1号）', publisher: '企業会計基準委員会（ASBJ）', version: '取得日時点の最終改正',
     url: 'https://www.asb-j.jp/jp/wp-content/uploads/sites/4/kansoka_2015_1-1.pdf', checkedAt: '2026-12-29', status: 'checked',
     note: '本文は転載していない。設問の照合と出典の表示にだけ使っている。',
+  },
+  toshikeirei: {
+    title: '都市計画法施行令', publisher: 'e-Gov法令検索（デジタル庁）', version: '昭和44年政令第158号（取得日時点の現行条文）',
+    url: 'https://laws.e-gov.go.jp/law/344CO0000000158', checkedAt: '2026-12-29', status: 'checked',
+    note: '',
+  },
+  kenchikurei: {
+    title: '建築基準法施行令', publisher: 'e-Gov法令検索（デジタル庁）', version: '昭和25年政令第338号（取得日時点の現行条文）',
+    url: 'https://laws.e-gov.go.jp/law/325CO0000000338', checkedAt: '2026-12-29', status: 'checked',
+    note: '',
+  },
+  moridorei: {
+    title: '宅地造成及び特定盛土等規制法施行令', publisher: 'e-Gov法令検索（デジタル庁）', version: '昭和37年政令第16号（取得日時点の現行条文）',
+    url: 'https://laws.e-gov.go.jp/law/337CO0000000016', checkedAt: '2026-12-29', status: 'checked',
+    note: '',
+  },
+  koukakurei: {
+    title: '公有地の拡大の推進に関する法律施行令', publisher: 'e-Gov法令検索（デジタル庁）', version: '昭和47年政令第284号（取得日時点の現行条文）',
+    url: 'https://laws.e-gov.go.jp/law/347CO0000000284', checkedAt: '2026-12-29', status: 'checked',
+    note: '',
+  },
+  dojokisoku: {
+    title: '土壌汚染対策法施行規則', publisher: 'e-Gov法令検索（デジタル庁）', version: '平成14年環境省令第29号（取得日時点の現行条文）',
+    url: 'https://laws.e-gov.go.jp/law/414M60001000029', checkedAt: '2026-12-29', status: 'checked',
+    note: '',
+  },
+  'asbj-lease13': {
+    title: 'リース取引に関する会計基準（企業会計基準第13号）', publisher: '企業会計基準委員会（ASBJ）', version: '平成19年3月30日改正',
+    url: 'https://www.asb-j.jp/jp/wp-content/uploads/sites/4/Lease_55.pdf', checkedAt: '2026-12-29', status: 'checked',
+    note: '本文は転載していない。照合と出典の表示にだけ使っている。第34号の適用により終了する。',
+  },
+  'asbj-lease13-shishin': {
+    title: 'リース取引に関する会計基準の適用指針（企業会計基準適用指針第16号）', publisher: '企業会計基準委員会（ASBJ）', version: '取得日時点の最終改正',
+    url: 'https://www.asb-j.jp/jp/wp-content/uploads/sites/4/shihanki-s_9.pdf', checkedAt: '2026-12-29', status: 'checked',
+    note: '本文は転載していない。照合と出典の表示にだけ使っている。',
+  },
+  'asbj-lease34': {
+    title: 'リースに関する会計基準（企業会計基準第34号）', publisher: '企業会計基準委員会（ASBJ）', version: '2024年9月13日',
+    url: 'https://www.asb-j.jp/jp/wp-content/uploads/sites/4/lease_20240913_02.pdf', checkedAt: '2026-12-29', status: 'checked',
+    note: '本文は転載していない。2027年4月1日以後開始する事業年度から適用（2025年4月1日以後開始する事業年度から早期適用可）。',
   },
   r7shushi: {
     title: '令和7年不動産鑑定士試験 論文式試験 出題の趣旨', publisher: '国土交通省', version: '令和7年',
